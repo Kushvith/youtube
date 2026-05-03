@@ -1,9 +1,9 @@
-*{
-    margin: 0px;
-    padding: 0px;
-    font-family: 'popins',sans-serif;
-    box-sizing: border-box;
+*{margin: 0px; padding: 0px; font-family: 'popins',sans-serif; box-sizing: border-box;}
+*:\s*active\s*{
+	background-color: #333;
+	color: #fff;
 }
+
 a{
     text-decoration: none;
     color: #5a5a5a;
@@ -109,7 +109,6 @@ nav{
 }
 .small-sidebar{
     width: 5%;
-
 }
 .small-sidebar a p{
     display: none;
@@ -150,7 +149,7 @@ nav{
 }
 .vid-list .thumbnail{
     width: 100%;
-    border-radius: 5%;
+    border-radius 5%;
 }
 .vid-list .flex-div{
     align-items: flex-start;
@@ -158,9 +157,9 @@ nav{
 }
 .vid-list .flex-div img{
     width: 35px;
-    margin-right: 10px;
-    border-radius: 50%;
-    margin-bottom: 10px;
+    margin-right 10px;
+    border-radius 50%;
+    margin-bottom 10px;
 }
 .vid-list .flex-div .vid-info{
     color: #5a5a5a;
@@ -169,37 +168,108 @@ nav{
     color: #000;
     font-size: 13px;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom 10px;
 }
+
+/* nav bar starts */
+nav {
+	background-color: ${toggleDarkMode ? '#333' : '#fff'};
+}
+.nav-right img {
+	width: ${toggleDarkMode ? '25px' : '35px'};
+}
+.nav-right .user-icon {
+	width: ${toggleDarkMode ? '30px' : '35px'};
+}
+.nav-left .menu-icon {
+    margin-right: ${toggleDarkMode ? '0px' : '25px'};
+}
+.nav-middle .mic-icon {
+    width: ${toggleDarkMode ? '16px' : '25px'};
+}
+.nav-middle .search-box {
+	border-color: ${toggleDarkMode ? '#ccc' : '#ed3833'};
+    margin-right: ${toggleDarkMode ? '15px' : '25px'};
+}
+.nav-middle .search-box input {
+	width: ${toggleDarkMode ? '400px' : '450px'};
+}
+/* navbar ends */
+
+
+/* sidebar starts */
+.sidebar {
+    background-color: ${toggleDarkMode ? '#333' : '#fff'};
+}
+.sidebar .shortcut-links img {
+	width: ${toggleDarkMode ? '20px' : '25px'};
+}
+.sidebar .shortcut-links a {
+	margin-bottom: ${toggleDarkMode ? '15px' : '20px'};
+}
+.sidebar .subscripbed-list h3 {
+    color: ${toggleDarkMode ? '#ed3833' : '#5a5a5a'};
+}
+/* sidebar ends */
+
 
 /* main */
-
-@media (max-width:900px){
-    .sidebar{
-        display: none;
-    }
-    .menu-icon{
-        display: none;
-    }
-    .nav-right img{
-        display: none;
-    }
-    .mic-icon{
-        display: none;
-    }
-    .container,.large-container{
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-    .nav-right .user-icon{
-        display: block;
-        width: 30px;
-    }
-    .nav-middle .search-box input{
-        width: 100px;
-    }
-    .logo{
-        width: 50px;
-    }
+.container {
+	background-color: ${toggleDarkMode ? '#f9f9f9' : '#333'};
+    padding-left: ${toggleDarkMode ? '17%' : '17.5%'};
+    padding-right: ${toggleDarkMode ? '2%' : '1.75%'};
+    padding-top: ${toggleDarkMode ? '20px' : '25px'};
+}
+.large-container {
+	padding: ${toggleDarkMode ? '7%' : '8%'};
 }
 
+/* nav bar starts */
+@media (max-width:900px) {
+	.nav-right img {
+	    display: none;
+	}
+	.menu-icon {
+	    display: none;
+	}
+	.nav-middle .search-box input {
+	    width: ${toggleDarkMode ? '100px' : '100%'};
+	}
+	.logo {
+	    width: ${toggleDarkMode ? '50px' : '40px'};
+	}
+}
+
+
+/* added dark mode functionality */
+:root {
+	--dark-mode-colors {
+	    primary-color: #333;
+	    secondary-color: #ed3833;
+	    background-color: #f9f9f9;
+	}
+	}
+
+<script>
+function toggleDarkMode() {
+	const toggleButton = document.querySelector('#toggle-button');
+	const body = document.body;
+	const darkModeColorScheme = JSON.parse(window.getComputedStyle(body).getPropertyValue('--dark-mode-colors'));
+	if (body.classList.contains('dark-mode')) {
+	    body.classList.remove('dark-mode');
+	} else {
+	    body.classList.add('dark-mode');
+	}
+	document.cookie = 'darkMode=True; expires=Thu, 01-Jan-1970 00:00:00 UTC';
+	toggleButton.textContent = darkModeColorScheme.primaryColor === '#333' ? '' : '*';
+	window.matchMedia('(prefers-color-scheme: dark)').onchange = () => {
+		oggleDarkMode();
+	};
+}
+
+const toggleButton = document.createElement('button');
+toggleButton.id = 'toggle-button';
+toggleButton.textContent = '☑';
+toggleButton.onclick = () => toggleDarkMode();
+document.body.appendChild(toggleButton);
+</script>
